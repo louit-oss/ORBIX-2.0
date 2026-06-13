@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbix 2.0 - Cartographie interactive</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <span class="logo">🌐 ORBIX <span class="neon">2.0</span></span>
+    </div>
+    <div class="header-center">
+      <div class="search-bar">
+        <i class="fa fa-search search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Rechercher une ville...">
+        <button id="searchBtn"><i class="fa fa-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="locateBtn" title="Me localiser"><i class="fa fa-location-crosshairs"></i></button>
+      <button class="icon-btn" id="satelliteBtn" title="Vue satellite"><i class="fa fa-satellite"></i></button>
+      <button class="icon-btn" id="roadBtn" title="Vue carte"><i class="fa fa-map"></i></button>
+      <button class="icon-btn danger" id="clearBtn" title="Tout supprimer"><i class="fa fa-trash"></i></button>
+    </div>
+  </header>
+
+  <div id="container">
+
+    <!-- Sidebar gauche -->
+    <div id="sidebar">
+      <div class="sidebar-section">
+        <h3><i class="fa fa-clock-rotate-left"></i> Récents</h3>
+        <div id="historyList"><p class="empty-hint">Aucune ville consultée.</p></div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3><i class="fa fa-route"></i> Itinéraire</h3>
+        <input type="text" id="routeFrom" placeholder="🅐 Départ...">
+        <input type="text" id="routeTo" placeholder="🅑 Arrivée...">
+        <button id="routeBtn" class="btn-primary"><i class="fa fa-diamond-turn-right"></i> Calculer l'itinéraire</button>
+        <button id="clearRouteBtn" class="btn-secondary"><i class="fa fa-xmark"></i> Supprimer l'itinéraire</button>
+        <div id="routeInfo"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3><i class="fa fa-layer-group"></i> Marqueurs</h3>
+        <p class="hint-text">Clic gauche sur la carte pour ajouter un point.<br>Clic droit sur un marqueur pour le supprimer.</p>
+        <div id="markerList"></div>
+      </div>
+
+      <div class="sidebar-section bottom">
+        <button class="btn-ghost" id="reportBtn"><i class="fa fa-bug"></i> Signaler une erreur</button>
+      </div>
+    </div>
+
+    <!-- Carte -->
+    <div id="map"></div>
+
+    <!-- Panneau info droite -->
+    <div id="infoPanel">
+      <div id="infoPanelEmpty" class="panel-empty">
+        <i class="fa fa-earth-europe"></i>
+        <p>Recherchez une ville pour explorer ses informations.</p>
+      </div>
+
+      <div id="infoPanelContent" style="display:none;">
+        <div id="cityHeader">
+          <h2 id="cityName"></h2>
+          <div class="badge-row" id="badgeRow"></div>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab active" data-tab="info"><i class="fa fa-circle-info"></i> Infos</button>
+          <button class="tab" data-tab="meteo"><i class="fa fa-cloud-sun"></i> Météo</button>
+          <button class="tab" data-tab="geo"><i class="fa fa-map-pin"></i> Géo</button>
+        </div>
+
+        <div id="tab-info" class="tab-content active">
+          <div id="cityImage"></div>
+          <div id="cityDescription"></div>
+          <p class="source-note">Source : Wikipédia / Wikidata / OSM</p>
+        </div>
+
+        <div id="tab-meteo" class="tab-content">
+          <div id="meteoContent"><div class="loader"></div></div>
+        </div>
+
+        <div id="tab-geo" class="tab-content">
+          <div id="geoContent"></div>
+        </div>
+      </div>
+
+      <div id="loadingIndicator" style="display:none;" class="panel-loading">
+        <div class="spinner"></div>
+        <p>Chargement des données...</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
